@@ -20,8 +20,8 @@
             .hash = "msys-0.0.0-ha7hDPghAQDIjM21jKA5OegTjMlnBoKdamZUzMXKItin",
         },
         .minp = .{
-            .url = "git+https://codeberg.org/heysokam/minp#aa9c8e3c958a86e44bb0bba8234d2428bdfa888f",
-            .hash = "minp-0.0.0-0wM5t9ZqAACOxXYgdKprapqHC_as3Dhb_mP1m6NVTWsx",
+            .url = "git+https://codeberg.org/heysokam/minp#2b6eebdbdf966ea89a7a111f072b38b5d5992a86",
+            .hash = "minp-0.0.0-0wM5t9ZqAAA9QKzMrapi6xdZPT8IHHaZ7OelR2_bl0Yu",
         },
         .mui = .{
             .url = "git+https://codeberg.org/heysokam/mui#b52ab74494759f413744e546376546df7da4c5b8",
