@@ -24,8 +24,8 @@
             .hash = "minp-0.0.0-0wM5t9ZqAAA9QKzMrapi6xdZPT8IHHaZ7OelR2_bl0Yu",
         },
         .mui = .{
-            .url = "git+https://codeberg.org/heysokam/mui#63f3eff036de977e59f9d992aedf979ae7d5445a",
-            .hash = "mui-0.0.0-5UxUhWP3AQC8y1xwgMVfu71BxmAe-aPBWOmnOAEgI936",
+            .url = "git+https://codeberg.org/heysokam/mui#9a8ded3aad410b3e20b6ba30d1228da242647c3f",
+            .hash = "mui-0.0.0-5UxUhWP3AQCuj9bMv17-IU79e7Cmw6ozQQu08fPrghGS",
         },
         .mgl = .{
             .url = "git+https://codeberg.org/heysokam/mgl#7a8387969ce7ed611dfc5336c83cd7eb2d7a343e",
