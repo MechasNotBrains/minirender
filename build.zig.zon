@@ -4,8 +4,8 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .mstd = .{
-            .url = "git+https://codeberg.org/heysokam/mstd#c00b03679ae92c409c60c62b977a5adc3a367513",
-            .hash = "mstd-0.1.4-XZG3Zm68BgC94qOF7HUEoKbuAKL1uu3XliLLcE3IS29q",
+            .url = "git+https://codeberg.org/heysokam/mstd#cd4db6fd46f925398283d3069fe8533b961887fa",
+            .hash = "mstd-0.1.5-XZG3ZmC-BgACVsBbMlm6v8hIETNfAeluE6XyrVxzmffw",
         },
         .mmath = .{
             .url = "git+https://codeberg.org/heysokam/mmath#a0d25caa9da0e7b86a93621c30af0617807cd4f1",
