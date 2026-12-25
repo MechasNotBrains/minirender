@@ -8,8 +8,8 @@
             .hash = "mstd-0.1.5-XZG3ZmC-BgACVsBbMlm6v8hIETNfAeluE6XyrVxzmffw",
         },
         .mmath = .{
-            .url = "git+https://codeberg.org/heysokam/mmath#a0d25caa9da0e7b86a93621c30af0617807cd4f1",
-            .hash = "mmath-0.0.0-SaMxXnzMHwByB3RN5Dy8-daA6UwkXpzm8vO5kWP8n34Q",
+            .url = "git+https://codeberg.org/heysokam/mmath#f50cb46c96e784b864cdeeb4727e997c2a3accd4",
+            .hash = "mmath-0.0.0-SaMxXv7NHwAkcHCYTbSMexZlNLaEe4P3aoJd7VtyaNy3",
         },
         .mcam = .{
             .url = "git+https://codeberg.org/heysokam/mcam#a201c81540cd21d41c80ab6554d416108127a4fc",
