@@ -16,8 +16,8 @@
             .hash = "mcam-0.0.0-HBSODEdXAAB53xgZvbdWbUm8KXoLRWi7FoRMUoWVMG4E",
         },
         .msys = .{
-            .url = "git+https://codeberg.org/heysokam/msys#8992c097e568b8a07dda245c35883f66d0f951e5",
-            .hash = "msys-0.0.0-ha7hDPghAQDIjM21jKA5OegTjMlnBoKdamZUzMXKItin",
+            .url = "git+https://codeberg.org/heysokam/msys#d73657323e93710b5740d91e2a4dd94c7bbccbff",
+            .hash = "msys-0.0.0-ha7hDO95AwA-_1V3sSxgeai3GHh-E7PBdiNpdrkyGomU",
         },
         .minp = .{
             .url = "git+https://codeberg.org/heysokam/minp#2b6eebdbdf966ea89a7a111f072b38b5d5992a86",
