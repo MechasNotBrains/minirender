@@ -114,14 +114,18 @@ pub const Type = struct {
       R.system.window.user = R.userdata;
     }
     R.input.start();
-    var events = R.system.events();
+    var events  = R.system.events();
+    var resized = false;
+    var width   :u32= 0;
+    var height  :u32= 0;
     while (events.next()) |ev| {
       R.input.event(ev);
       switch (ev) {
-        .resize => |size| minirender.backend.opengl.resize(R, size.w, size.h),
+        .resize => |size| { resized = true; width = size.w; height = size.h; },
         else    => {},
       }
     }
+    if (resized) minirender.backend.opengl.resize(R, width, height);
     R.camera.update(&R.camera, &R.input);
   }
 

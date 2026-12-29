@@ -258,7 +258,7 @@ pub const Type = struct {
     const all_instances = S.instances.items();
     if (all_instances.len == 0) return null;
 
-    const max_shape_slots = S.shapes.refs.items.len;
+    const max_shape_slots = S.shapes.data.refs.items.len;
     if (max_shape_slots == 0) return null;
 
     // O(n) pass 1: count instances per shape slot

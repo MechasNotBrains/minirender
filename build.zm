@@ -15,9 +15,13 @@ const mgl           = confy.dependency("mgl",     "https://codeberg.org/heysokam
 const cvulkan_c     = confy.dependency("cvk",     "https://codeberg.org/heysokam/cvulkan",     .())
 const cvulkan       = confy.dependency("cvulkan", "https://codeberg.org/heysokam/cvulkan.ffi", (deps: &[cvulkan_c, mstd], src: "zig/src"))
 const mmath         = confy.dependency("mmath",   "https://codeberg.org/heysokam/mmath",       (deps: &[mstd]))
-const msys          = confy.dependency("msys",    "https://codeberg.org/heysokam/msys",        (deps: &[mstd,  mglfw]))
+const mxcb          = confy.dependency("mxcb",    "https://codeberg.org/heysokam/mxcb",        (deps: &[mstd]))
+const msys          = confy.dependency("msys",    "https://codeberg.org/heysokam/msys",        (deps: &[mstd,  mglfw, mxcb]))
+const msys_gl       = confy.dependency("msys",    "https://codeberg.org/heysokam/msys",        (deps: &[mstd,  mglfw, mxcb], entry: "zig/core.gl.zig"))
 const minp          = confy.dependency("minp",    "https://codeberg.org/heysokam/minp",        (deps: &[mmath, msys]))
 const mcam          = confy.dependency("mcam",    "https://codeberg.org/heysokam/mcam",        (deps: &[mstd,  mmath, minp]))
+const minp_gl       = confy.dependency("minp",    "https://codeberg.org/heysokam/minp",        (deps: &[mmath, msys_gl]))
+const mcam_gl       = confy.dependency("mcam",    "https://codeberg.org/heysokam/mcam",        (deps: &[mstd,  mmath, minp_gl]))
 const zigimg_options = confy.dependency("enabled_formats", "https://codeberg.org/heysokam/mimg", (entry: "zigimg_options.zig"))
 const zigimg        = confy.dependency("zigimg",  "https://github.com/zigimg/zigimg",          (src: ".", deps: &[zigimg_options]))
 const mimg          = confy.dependency("mimg",    "https://codeberg.org/heysokam/mimg",        (deps: &[zigimg, mstd]))
@@ -26,11 +30,11 @@ const mfont         = confy.dependency("mfont",   "https://codeberg.org/heysokam
 const mui           = confy.dependency("mui",     "https://codeberg.org/heysokam/mui",         (deps: &[mstd, mmath, mimg, mfont], entry: "zig/core.none.zig"))
 # Renderer
 const minirender    = confy.dependency("minirender",    "https://github.com/MechasNotBrains/minirender", (deps: &[mstd, mmath, mcam, mglfw, msys, minp, mimg, mfont, mui, cvulkan_c, cvulkan]))
-const minirender_gl = confy.dependency("minirender_gl", "https://github.com/MechasNotBrains/minirender", (deps: &[mstd, mmath, mcam, mglfw, msys, minp, mgl, mui], entry: "minirender/core.gl.zig"))
-const dependencies  = &[mstd, mmath, minp, mcam, mglfw, msys, mui, cvulkan_c, cvulkan, minirender, zigimg, zigimg_options, mimg, freetype.dependency, mfont]
-const deps_gl       = &[mstd, mmath, minp, mcam, mglfw, msys, mgl, mui, zigimg, zigimg_options, mimg, freetype.dependency, mfont, minirender_gl]
-const flags         = &["-lc", "-lglfw", "-lvulkan"]
-const flags_gl      = &["-lc", "-lglfw", "-lGL"]
+const minirender_gl = confy.dependency("minirender_gl", "https://github.com/MechasNotBrains/minirender", (deps: &[mstd, mmath, mcam_gl, mglfw, msys_gl, minp_gl, mgl, mui], entry: "minirender/core.gl.zig"))
+const dependencies  = &[mstd, mmath, minp, mcam, mglfw, mxcb, msys, mui, cvulkan_c, cvulkan, minirender, zigimg, zigimg_options, mimg, freetype.dependency, mfont]
+const deps_gl       = &[mstd, mmath, minp_gl, mcam_gl, mglfw, mxcb, msys_gl, mgl, mui, zigimg, zigimg_options, mimg, freetype.dependency, mfont, minirender_gl]
+const flags         = &["-lc", "-lvulkan", "-lxcb", "-lxcb-util", "-lxcb-xinput", "-lxcb-xkb"]
+const flags_gl      = &["-lc", "-lGL", "-lEGL", "-lxcb", "-lxcb-util", "-lxcb-xinput", "-lxcb-xkb"]
 
 
 #_______________________________________

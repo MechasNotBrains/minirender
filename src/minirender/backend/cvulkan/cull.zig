@@ -335,7 +335,7 @@ pub fn record (
     .pipeline_layout = &C.compute.layout,
     .bindpoint       = .compute,
   });
-  S.buffer[frameID].compute_dispatch(push.commands_len, 1, 1);
+  S.buffer[frameID].compute_dispatch(.{.groups_x= push.commands_len, .groups_y= 1, .groups_z= 1});
 
   S.buffer[frameID].buffer_sync(&C.commands[frameID].vram.data, .{
     .access_src = .create(.shader_write),

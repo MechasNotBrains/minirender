@@ -32,7 +32,7 @@ pub const Type = struct {
       instance : *cvk.Instance,
     ) !@This() {
     var result :@This()= undefined;
-    try msys.vk.surface_create(system.window, @ptrCast(instance.ct), @ptrCast(instance.allocator.gpu), @ptrCast(&result.ct));
+    try msys.vk.surface_create(system, @ptrCast(instance.ct), @ptrCast(instance.allocator.gpu), @ptrCast(&result.ct));
     return result;
   }
 };
