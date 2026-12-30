@@ -74,7 +74,7 @@ pub const Type = struct {
   pub const create_args = struct {
     title     :mstd.zstring                    = "minirender",
     debug     :bool                            = false,
-    mouse     :msys.Options.Input.Mouse.Mode   = .normal,
+    mouse     :msys.Options.Input.Mouse        = .{ .mode = .normal },
     resizable :bool                            = true,
     userdata  :?*anyopaque                     = null,
   };
@@ -93,7 +93,7 @@ pub const Type = struct {
         .resizable     = arg.resizable,
       },
       .gl              = .{ .version = .{ .M = 4, .m = 6 } },
-      .input           = .{ .mouse = .{ .mode = arg.mouse } },
+      .input           = .{ .mouse = arg.mouse },
     }); //:: result.system
     try gl.load(msys.gl.getProc);
     result.camera   = mcam.Camera{};

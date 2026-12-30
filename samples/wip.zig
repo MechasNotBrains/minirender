@@ -16,7 +16,7 @@ const vec4       = minirender.vec4;
 pub fn main (P :std.process.Init) !void {
   var R = try minirender.Render.create(P.io, P.arena.allocator(), .{
     .title = "minirender | Sample Cube",
-    .mouse = .normal,
+    .mouse = .{ .mode = .normal },
     .atlas = .{ .cell_width = 8, .cell_height = 8, .cells_len = 0 },
   });
   defer R.destroy();

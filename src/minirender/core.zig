@@ -62,7 +62,7 @@ pub const Type = struct {
     atlas     :atlas.Args,
     title     :mstd.zstring                    = "minirender",
     debug     :bool                            = false,
-    mouse     :msys.Options.Input.Mouse.Mode   = .normal,
+    mouse     :msys.Options.Input.Mouse        = .{ .mode = .normal },
     resizable :bool                            = true,
     vsync     :bool                            = true,
     userdata  :?*anyopaque                     = null,
@@ -81,7 +81,7 @@ pub const Type = struct {
         .title         = arg.title,
         .resizable     = arg.resizable,
       },
-      .input           = .{ .mouse = .{ .mode = arg.mouse } },
+      .input           = .{ .mouse = arg.mouse },
     }); //:: result.system
     result.camera   = mcam.Camera{};
     result.userdata = arg.userdata;
