@@ -21,9 +21,9 @@ pub fn main (P :std.process.Init) !void {
   });
   defer R.destroy();
 
-  R.camera.pos    = minirender.vec4(0.0, -6.0, 2.0, 1.0);
-  R.camera.fov    = 60.0;
-  R.camera.aspect = 960.0 / 540.0;
+  R.camera.data.pos    = minirender.vec4(0.0, -6.0, 2.0, 1.0);
+  R.camera.data.fov    = 60.0;
+  R.camera.data.aspect = 960.0 / 540.0;
 
   const cube  = try R.shape(&cube_vertices, &cube_indices);
   const glass = try R.shape_alpha(&cube_vertices, &cube_indices);
@@ -193,12 +193,12 @@ fn cull_frame (R :*minirender.Render) minirender.cull.Counters {
 //__________________
 fn cull_check (R :*minirender.Render) !void {
   const kept   = cull_frame(R);
-  const facing = R.camera.pos;
+  const facing = R.camera.data.pos;
 
-  R.camera.pos = minirender.vec4(0.0, 4000.0, 0.0, 1.0);
+  R.camera.data.pos = minirender.vec4(0.0, 4000.0, 0.0, 1.0);
   const away = cull_frame(R);
 
-  R.camera.pos = facing;
+  R.camera.data.pos = facing;
   const back = cull_frame(R);
 
   std.debug.print("cull | facing {any}\n", .{kept});

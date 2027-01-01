@@ -29,7 +29,7 @@ pub const vec2     = minirender.math.vec2;
 // Rendering
 pub const color    = @import("./color.zig");
 pub const Color    = minirender.color.Type;
-pub const camera   = @import("mcam");
+pub const camera   = @import("./camera.zig");
 pub const Camera   = minirender.camera.Camera;
 pub const geometry = @import("./geometry.zig");
 pub const Vertex   = minirender.geometry.Vertex;
@@ -57,7 +57,7 @@ pub const Type = struct {
   //____________________________
   system          :msys.System,
   input           :minp.Manager,
-  camera          :mcam.Camera,
+  camera          :minirender.Camera,
   backend         :minirender.backend.OpenGL,
   userdata        :?*anyopaque,
 
@@ -96,7 +96,7 @@ pub const Type = struct {
       .input           = .{ .mouse = arg.mouse },
     }); //:: result.system
     try gl.load(msys.gl.getProc);
-    result.camera   = mcam.Camera{};
+    result.camera   = .{};
     result.userdata = arg.userdata;
     result.backend  = try .create(A, .{ .debug= arg.debug });
     result.system.window.user = arg.userdata;
@@ -130,7 +130,7 @@ pub const Type = struct {
   }
 
   //__________________
-  pub fn draw  (R :*@This()) void { R.backend.draw(&R.camera); }
+  pub fn draw  (R :*@This()) void { R.backend.draw(&R.camera.data); }
   pub fn clear (R :*const @This()) void { R.backend.clear(); }
 
 

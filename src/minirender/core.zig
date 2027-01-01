@@ -14,6 +14,7 @@ const minirender  = struct {
   const Mat4      = @import("./math.zig").Mat4;
   const Color     = @import("./math.zig").Color;
   const Store     = @import("./store.zig").Store;
+  const Camera    = @import("./camera.zig").Camera;
   const backend   = struct {
     const Cvulkan = @import("./backend/cvulkan.zig").Type;
     const cvulkan = @import("./backend/cvulkan.zig");
@@ -44,7 +45,7 @@ pub const Type = struct {
   //____________________________
   system          :msys.System,
   input           :minp.Manager,
-  camera          :mcam.Camera,
+  camera          :minirender.Camera,
   backend         :minirender.backend.Cvulkan,
   userdata        :?*anyopaque,
 
@@ -83,7 +84,7 @@ pub const Type = struct {
       },
       .input           = .{ .mouse = arg.mouse },
     }); //:: result.system
-    result.camera   = mcam.Camera{};
+    result.camera   = .{};
     result.userdata = arg.userdata;
     result.backend  = try .create(A, .{ .system= &result.system, .atlas= arg.atlas, .debug= arg.debug, .vsync= arg.vsync });
     result.system.window.user = arg.userdata;
@@ -118,7 +119,7 @@ pub const Type = struct {
   }
 
   //__________________
-  pub fn draw  (R :*@This()) void { R.backend.draw(&R.camera); }
+  pub fn draw  (R :*@This()) void { R.backend.draw(&R.camera.data); }
   pub fn clear (R :*@This()) void { R.backend.clear(); }
 
 

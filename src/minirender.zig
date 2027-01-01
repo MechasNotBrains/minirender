@@ -15,7 +15,7 @@ pub const vec2       = minirender.math.vec2;
 // Rendering exports
 pub const color      = @import("./minirender/color.zig");
 pub const Color      = minirender.color.Type;
-pub const camera     = @import("mcam");
+pub const camera     = @import("./minirender/camera.zig");
 pub const Camera     = minirender.camera.Camera;
 pub const geometry   = @import("./minirender/geometry.zig");
 pub const Vertex     = minirender.geometry.Vertex;

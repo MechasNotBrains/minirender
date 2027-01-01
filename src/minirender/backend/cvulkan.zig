@@ -382,7 +382,7 @@ pub const Type = struct {
 //____________________________
 pub fn resize (R :*minirender.Render, width :u32, height :u32) void {
   if (width == 0 or height == 0) return;
-  R.camera.aspect = @as(f32, @floatFromInt(width)) / @as(f32, @floatFromInt(height));
+  R.camera.data.aspect = @as(f32, @floatFromInt(width)) / @as(f32, @floatFromInt(height));
   R.backend.resize(width, height);
 }
 
